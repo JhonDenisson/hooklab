@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 245 247 250;
+  --panel: 255 255 255;
+  --ink: 22 28 38;
+  --muted: 102 112 133;
+  --line: 226 231 239;
+  --brand: 89 72 232;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 13 16 23;
+  --panel: 20 24 33;
+  --ink: 237 240 247;
+  --muted: 146 156 176;
+  --line: 48 55 69;
+  --brand: 139 124 255;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+button, input, textarea, select { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgb(var(--brand) / 0.22); }
+
+@layer components {
+  .control {
+    @apply w-full rounded-xl border border-line bg-panel px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/15;
+  }
+  .label { @apply mb-1.5 block text-xs font-semibold tracking-wide text-muted; }
+  .icon-button { @apply inline-flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-muted transition hover:border-line hover:bg-canvas hover:text-ink disabled:cursor-not-allowed disabled:opacity-40; }
+  .primary-button { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50; }
+  .secondary-button { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-panel px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50; }
+  .code-block { @apply overflow-auto rounded-xl border border-line bg-canvas p-4 font-mono text-xs leading-6 text-ink; }
+}
+
+@keyframes pop-in {
+  from { transform: translateY(6px) scale(.985); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.animate-pop-in { animation: pop-in .16s ease-out; }
